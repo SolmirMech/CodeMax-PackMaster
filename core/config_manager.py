@@ -283,12 +283,14 @@ class ConfigManager:
                         "Маленький ролик 1 цех 70x50": "1_cex_small_roll.pdf",
                         "Обычный ролик 2 цех 80x57": "2_cex_roll.pdf",
                         "Росинка 71х89": "rosinka_roll.pdf",
-                        "Пермалко ролик 90х72": "permalko_roll.pdf",
-                        "Пермалко малый ролик 70х50": "permalko_small_roll.pdf"
+                        "Экосистема": "roll_eko.pdf",
+                        "Резка 2 цех 80х46": "2_cex_roll_rezka.pdf",
+                        "Резка 2 цех 60х35": "2_cex_roll_rezka_60.pdf"
                     },
                     "box_templates": {
                         "Обычная коробка 98х72": "box.pdf",
-                        "Пермалко коробка 98х72": "permalko_box.pdf"
+                        "Малая коробка 76х49": "box_small.pdf",
+                        "Заглушка для экосистемы": "zaglushka.pdf"
                     }
                 }
                 self.save_json_settings("templates_list.json", initial_templates)

@@ -1,8 +1,8 @@
-; CodeMax-CutMaster.iss
+; CodeMax-PackMaster.iss
 [Setup]
 AppName=CodeMax-PackMaster
-AppVersion=1.1
-AppVerName=CodeMax-PackMaster 1.1
+AppVersion=1.2
+AppVerName=CodeMax-PackMaster 1.2
 AppPublisher=SolmirMech
 AppCopyright=Copyright © 2026 SolmirMech. Все права защищены.
 DefaultDirName={pf}\CodeMax-PackMaster

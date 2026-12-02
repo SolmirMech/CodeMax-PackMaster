@@ -522,7 +522,7 @@ class MainPreview:
 
     def get_active_templates(self):
         """Возвращает имена активных шаблонов с учётом приоритетов:
-        1. Специальные условия (Росинка, Пермалко)
+        1. Специальные условия (Росинка)
         2. Выбранные в настройках шаблоны для текущего цеха
         """
         settings = self.config_manager.load_json_settings("shared_utils.json")
@@ -532,19 +532,9 @@ class MainPreview:
         roll_template = settings.get(f"selected_roll_template_{workshop}", "roll.pdf")
         box_template = settings.get(f"selected_box_template_{workshop}", "box.pdf")
 
-        # Получаем заказчика
-        customer = self.current_data.get('customer', '').lower()
-
         # Приоритет 1: Специальные условия
         if self.rosinka_enabled:
             return "rosinka_roll.pdf", "box.pdf"
-
-        if "пермалко" in customer:
-            # Проверяем, выбран ли шаблон 1_cex_small_roll
-            if roll_template == "1_cex_small_roll.pdf":
-                return "permalko_small_roll.pdf", "permalko_box.pdf"
-            else:
-                return "permalko_roll.pdf", "permalko_box.pdf"
 
         # Приоритет 2: Выбранные шаблоны для текущего цеха
         return roll_template, box_template
@@ -782,11 +772,6 @@ class MainPreview:
             
             # Обновляем текущие данные
             self.current_data = preview_data
-            # Проверяем, не сменился ли заказчик (для Пермалко)
-            old_roll_path = self.roll_template_path
-            self._update_template_paths()  # обновляем пути
-            if old_roll_path != self.roll_template_path:
-                self.reload_templates()
             self.update_preview_displays()
             
         except Exception as e:
